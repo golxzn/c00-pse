@@ -10,11 +10,11 @@ def celsius_to_fahrenheit(value: float) -> float:
 if __name__ == '__main__':
 	print("Note: Fahrenheit temperature starts with F, and Celsius starts with C")
 
-	temperature: string = input("Enter your temperature: ")
-	temp_type  : string = temperature[0].upper()
-	value      : float  = float(temperature[1:])
+	temperature: str   = input("Enter your temperature: ")
+	temp_type  : str   = temperature[0].upper()
+	value      : float = float(temperature[1:])
 
-	print(temp, end=' ')
+	print(temperature, end=' ')
 
 	if temp_type == 'F':
 		print('degrees Fahrenheit is converted to {0:2.2f} Celsius'.format(

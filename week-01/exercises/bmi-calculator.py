@@ -1,5 +1,5 @@
 
-def get_body_mass_index_description(bmi: float) -> string:
+def get_body_mass_index_description(bmi: float) -> str:
 	if bmi <= 18.5: return "underweight"
 	if bmi <= 24.9: return "normal"
 	if bmi <= 29.9: return "overweight"

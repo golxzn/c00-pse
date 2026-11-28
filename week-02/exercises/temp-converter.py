@@ -7,20 +7,20 @@ def celsius_to_fahrenheit(value: float) -> float:
 	return (value - 32) * (5 / 9)
 
 
-def input_temperature() -> tuple[string, string, float]:
+def input_temperature() -> tuple[str, str, float]:
 	print("Note: Fahrenheit temperature starts with F, and Celsius starts with C")
 
-	temperature: string = input("Enter your temperature: ")
+	temperature: str = input("Enter your temperature: ")
 	try:
-		temp_type: string = temperature[0].upper()
-		value    : float  = float(temperature[1:])
+		temp_type: str   = temperature[0].upper()
+		value    : float = float(temperature[1:])
 	except:
 		return (temperature, '', 0.0)
 
 	return (temperature, temp_type, value)
 
 
-def convert_and_print_temperature(temp: string, temp_type: string, value: float) -> None:
+def convert_and_print_temperature(temp: str, temp_type: str, value: float) -> None:
 	print(temp, end=' ')
 	match temp_type:
 		case 'F':

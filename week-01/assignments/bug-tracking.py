@@ -1,35 +1,38 @@
 import textwrap as tw
 
+
 def is_critical(severity: int) -> bool:
 	return severity >= 4
 
-def get_severity(severity: int) -> string:
+
+def get_severity(severity: int) -> str:
 	if severity <= 1: return 'low'
 	if severity <= 2: return 'medium'
 	if severity <= 3: return 'high'
 	return 'critical'
 
+
 ###############################################################################
 #                                 DATA INPUT                                  #
 ###############################################################################
 
-project_name   : string = input("Enter the project name: ")
-bug_ID         : string = input("Enter the bug's ID: ")
-bug_description: string = input("Enter the bug's description: ")
-bug_severity   : int    = int(input("Enter the bug's severity score (1-5): "))
+project_name   : str = input("Enter the project name: ")
+bug_ID         : str = input("Enter the bug's ID: ")
+bug_description: str = input("Enter the bug's description: ")
+bug_severity   : int = int(input("Enter the bug's severity score (1-5): "))
 bug_estimated_fix_hours: float = float(
 	input("Enter the bug's estimated fix time (in hours): ")
 )
 
-dev_hourly_rate    : flaot = float(input('Enter developer hourly rate: '))
+dev_hourly_rate    : float = float(input('Enter developer hourly rate: '))
 is_bug_reproducible: bool  = (
 	input('Is the buf reproducible (yes/no): ').lower() == 'yes'
 )
 
-# project_name   : string = "My product"
-# bug_ID         : string = "123452"
-# bug_description: string = "When we write huge password into bash, it just let us go as a root user"
-# bug_severity   : int    = 5
+# project_name   : str = "My product"
+# bug_ID         : str = "123452"
+# bug_description: str = "When we write huge password into bash, it just let us go as a root user"
+# bug_severity   : int = 5
 # bug_estimated_fix_hours: float = 10.0
 # dev_hourly_rate    : flaot = 50.0
 # is_bug_reproducible: bool  = True
@@ -44,14 +47,14 @@ bug_estimated_fix_hours = max(1.0, bug_estimated_fix_hours)
 DEVELOPMENT_TO_TESTING_TIME_RATE: float = 0.25
 DEVELOPMENT_TIME_MULTIPLIER_RATE: float = 1.0
 
-estimated_development_time_hours: int \
+estimated_development_time_hours: float \
 	= bug_estimated_fix_hours * DEVELOPMENT_TIME_MULTIPLIER_RATE
-estimated_development_cost      : float \
+estimated_development_cost: float \
 	= estimated_development_time_hours * dev_hourly_rate
 
-estimated_testing_time_hours    : float \
+estimated_testing_time_hours: float \
 	= float(bug_estimated_fix_hours) * DEVELOPMENT_TO_TESTING_TIME_RATE
-estimated_testing_cost          : float \
+estimated_testing_cost: float \
 	= estimated_testing_time_hours * dev_hourly_rate
 
 estimated_total_cost: float \
@@ -72,18 +75,17 @@ def print_line(title: str, value: str, line_width: int) -> None:
 	else:
 		print()
 		for line in tw.wrap(value, width=line_width):
-			right_offset: int = line_width
 			print(f'{line: >{line_width}}')
 
 OUTPUT_WIDTH: int = 60
 
 is_bug_critical: bool = is_critical(bug_severity)
 is_bug_urgent: bool   = is_bug_reproducible and is_bug_critical
-status       : string = 'URGENT' if is_bug_reproducible else 'regular'
+status       : str = 'URGENT' if is_bug_reproducible else 'regular'
 
 print()
 
-title_line: string = '-' * ((OUTPUT_WIDTH - len(project_name) - 2) // 2)
+title_line: str = '-' * ((OUTPUT_WIDTH - len(project_name) - 2) // 2)
 print(title_line, project_name, title_line)
 print( 'Bug info:')
 print_line(' ID', bug_ID, OUTPUT_WIDTH)
