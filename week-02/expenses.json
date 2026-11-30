@@ -1,6 +1,11 @@
 {
-  "Food": [],
-  "Utilities": [],
+  "Food": [
+    { "amount": 9, "description": "Subway lunch" },
+    { "amount": 20, "description": "Salad" }
+  ],
+  "Utilities": [
+    { "amount": 120, "description": "Wi-Fi" }
+  ],
   "Entertainment": [],
   "Transportation": [],
   "Healthcare": []

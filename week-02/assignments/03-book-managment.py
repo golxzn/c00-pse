@@ -1,3 +1,4 @@
+from abc import abstractmethod
 
 
 DEFAULT_DATABASE_PATH: str = 'books-database.txt'
@@ -10,7 +11,7 @@ Use 'help' command to see what it can do.
 class BooksDatabase:
 	def __init__(self, file_path: str):
 		self.file_path: str = file_path
-		self.records: Dict[str, str] = BooksDatabase._load_from_file(file_path)
+		self.records: dict[str, str] = BooksDatabase._load_from_file(file_path)
 
 	def add(self, title: str, author: str) -> bool:
 		if len(title) == 0 or len(author) == 0: return False
@@ -47,11 +48,11 @@ class BooksDatabase:
 			print(f'Fatal error: cannot save database into "{self.file_path}" file')
 			return False
 
-
-	def _load_from_file(file_path: str) -> Dict[str, str]:
+	@staticmethod
+	def _load_from_file(file_path: str) -> dict[str, str]:
 		try:
 			with open(file_path, 'r+') as file:
-				records: Dict[str, str] = {}
+				records: dict[str, str] = {}
 				for line in file.readlines():
 					title, author = line.split(',')
 					records[title.strip()] = author.strip()
@@ -64,9 +65,11 @@ class DatabaseCommand:
 	def __init__(self, database: BooksDatabase):
 		self.database = database
 
+	@abstractmethod
 	def description(self) -> str:
 		return ''
 
+	@abstractmethod
 	def execute(self, arguments: str) -> bool:
 		return False
 
@@ -94,7 +97,7 @@ class SearchCommand(DatabaseCommand):
 
 	def execute(self, arguments: str) -> bool:
 		title: str = arguments.strip()
-		found: Tuple[str, str] | None = self.database.search(title)
+		found: tuple[str, str] | None = self.database.search(title)
 		if found is None:
 			print(f'Sorry, cannot find a book with title like "{title}"')
 			return True
@@ -108,7 +111,7 @@ class SaveCommand(DatabaseCommand):
 	def description(self) -> str:
 		return "Usage: 'SAVE'"
 
-	def execute(self, _: str) -> bool:
+	def execute(self, arguments: str) -> bool:
 		return self.database.save()
 
 
@@ -116,7 +119,7 @@ class ListCommand(DatabaseCommand):
 	def description(self) -> str:
 		return "Usage: 'LIST'"
 
-	def execute(self, _: str) -> bool:
+	def execute(self, arguments: str) -> bool:
 		print(f'\nDatabase records ({len(self.database.records)} records)')
 		for title, author in self.database.records.items():
 			print(f'- "{title}" by {author}')
@@ -124,7 +127,7 @@ class ListCommand(DatabaseCommand):
 		return True
 
 
-def print_help(commands: Dict[str, DatabaseCommand]) -> None:
+def print_help(commands: dict[str, DatabaseCommand]) -> None:
 	print("Available commands:")
 	for name, command in commands.items():
 		print(f'- {name:>10}:', command.description())
@@ -135,7 +138,7 @@ def print_help(commands: Dict[str, DatabaseCommand]) -> None:
 
 def main() -> int:
 	db = BooksDatabase(file_path = DEFAULT_DATABASE_PATH)
-	commands: Dict[str, DatabaseCommand] = {
+	commands: dict[str, DatabaseCommand] = {
 		"ADD": AddCommand(db),
 		"REMOVE": RemoveCommand(db),
 		"SEARCH": SearchCommand(db),
