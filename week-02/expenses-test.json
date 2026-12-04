@@ -1,0 +1,21 @@
+{
+  "Food": [
+    {
+      "amount": 9.0,
+      "description": "Subway lunch"
+    },
+    {
+      "amount": 20.0,
+      "description": "Salad"
+    }
+  ],
+  "Utilities": [
+    {
+      "amount": 120.0,
+      "description": "Wi-Fi"
+    }
+  ],
+  "Entertainment": [],
+  "Transportation": [],
+  "Healthcare": []
+}
