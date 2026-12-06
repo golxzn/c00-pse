@@ -112,4 +112,14 @@ def intersectoins_sets():
 	print("Symetric dif:", group_a.symmetric_difference(group_b))
 
 
-intersectoins_sets()
+def our_max(biggest: float, *rest: float) -> float:
+	for value in rest:
+		if value > biggest:
+			biggest = value
+	return biggest
+
+
+def kwarg_demo(**kwargs: int|str):
+	print(kwargs)
+
+kwarg_demo(name="lol", age=99)
