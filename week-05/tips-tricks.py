@@ -104,4 +104,104 @@ def lambda_to_map_and_filter(
 	print(passing)
 
 
-lambda_to_map_and_filter()
+def sort_students_by_rank(
+	scores : list[tuple[str, int]] = [("Mia", 60), ("Leo", 72), ("Ana", 80)],
+) -> None:
+	ranked = sorted(
+		scores,
+		key=lambda row: row[1],
+		reverse=True,
+	)
+	print(ranked)
+
+
+def sort_students_by_rank_filtered(
+	scores : list[tuple[str, int]] = [("Mia", 30), ("Leo", 72), ("Ana", 80)],
+) -> None:
+	ranked = sorted(
+		filter(lambda row: row[1] >= 50, scores),
+		key=lambda row: row[1],
+		reverse=True,
+	)
+	print(ranked)
+
+
+from typing import Callable, Generator
+
+def capturing_lambda_values() -> None:
+	multipliers: list[Callable] = []
+
+	for factor in [2, 3]:
+		multipliers.append(lambda n, f=factor: n * f)
+
+	print([fn(10) for fn in multipliers])
+
+
+def oops_lambda_capture() -> None:
+	actions=[]
+	for n in range(3):
+		actions.append(lambda: n) # IT should be lambda n=n: n
+
+	print([fn() for fn in actions])
+
+
+def count_up_to(number: int) -> Generator[int]:
+	for number in range(1, number + 1):
+		yield number
+
+
+def generator_test() -> None:
+	counter: Generator = count_up_to(4)
+	print(next(counter))
+	print(next(counter))
+	print(next(counter))
+	print(next(counter))
+
+
+def count_forever() -> Generator[int]:
+	idx: int = 1
+	while True:
+		yield idx
+		idx += 1
+
+
+def check_count_forever() -> None:
+	counter: Generator = count_forever()
+	for _ in range(3):
+		print(next(counter))
+
+def too_huge() -> None:
+	from sys import getsizeof
+
+	values = [n for n in range(10_000)]
+	stream = (n for n in range(10_000))
+
+	print(getsizeof(values), getsizeof(stream))
+
+def datetime_format() -> None:
+	from datetime import date
+
+	due = date(2026, 12, 10)
+	print(f"Due: {due:%d/%m/%Y}")
+
+
+def format_things() -> None:
+	name    : str = "Tea"
+	price   : float = 4.5
+	discount: float = 0.2
+
+	print(f'{name:>6}: ${price:>3.2f} (Discount: {discount:0.0%})')
+
+
+def process_students(
+	names : list[str] = ["Mia", "Leo", "Ana", "Tui"],
+	scores: list[int] = [72, 40, 80, 50],
+) -> None:
+	result: filter[tuple[str, int]] = filter(
+		lambda row: row[1] >= 50,
+		sorted(zip(names, scores), key=lambda row: row[1], reverse=True)
+	)
+
+	for idx, (name, score) in enumerate(result, start=1):
+		print(f'{idx:>3}. {name}: {score}')
+
